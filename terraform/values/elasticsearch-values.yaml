@@ -1,0 +1,12 @@
+replicas: 1
+esConfig:
+  elasticsearch.yml: |
+    node.store.allow_mmap: false
+
+clusterName: "devops-elasticsearch"
+minimumMasterNodes: 1
+volumeClaimTemplate:
+  accessModes: [ "ReadWriteOnce" ]
+  resources:
+    requests:
+      storage: 2Gi

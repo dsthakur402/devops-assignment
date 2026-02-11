@@ -1,0 +1,27 @@
+
+
+Task:
+Perform the following tasks on the minikube cluster using Terraform and orchestrate it with any Orchestration tools (Jenkins,GithubActions,GitlabCI) 
+
+Important: Please do not get assistance from AI tools! Time yourself (1 day total). At the end, zip your Terraform project directory and share it via email. Be prepared to walk us through your code and decisions in a 15-minute brief.
+
+1. Deploy a sample microservices application:
+   - Deploy a simple Node.js/Express app as a Deployment with 3 replicas (use a basic "hello world" app that exposes an endpoint `/health` returning JSON: `{"status": "healthy", "pod": "<pod-name>"}`).
+   - The app should run on port 8080.
+   - Expose it via a Kubernetes Service of type LoadBalancer
+   - Add a ConfigMap for the app's greeting message (e.g., "Hello from DevOps Interview!") and mount it as an environment variable.
+
+2. Set up monitoring with Prometheus and Grafana:
+   - Deploy Prometheus using the official Prometheus Operator Helm chart (or equivalent Terraform resources).
+   - Configure Prometheus to scrape metrics from your Node.js app (add annotations to the Deployment for `/metrics` endpoint discovery; assume the app exposes basic Prometheus metrics).
+   - Deploy Grafana and pre-configure a dashboard (via ConfigMap or Helm values) showing CPU/memory usage for the app pods and cluster nodes.
+   
+
+3. Implement centralized logging with Fluentd and Elasticsearch:
+   - Deploy Elasticsearch (single-node for simplicity) and Kibana
+   - Set up Fluentd as a DaemonSet to collect logs from all pods
+   - Verify by curling your app's endpoint multiple times and checking logs in Kibana (search for "healthy" keyword).
+
+4. Add observability and alerting:
+   - Configure Horizontal Pod Autoscaler (HPA) for your Node.js Deployment to scale between 3-6 replicas based on CPU utilization >70%.
+     - Output Terraform values for key endpoints (e.g., app URL, Grafana URL) in `terraform output.
